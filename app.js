@@ -1,57 +1,37 @@
-console.log("ISKRA animation is connected!");
+document.addEventListener("DOMContentLoaded", () => {
+    // Use the existing HTML intro
+    const intro = document.getElementById("intro-screen");
+    if (!intro) return;
 
-// ** CINEMATIC INTRO** //
-document.addEventListener("DOMContentLoaded", function() {
+    const particles = intro.querySelector(".intro-particles");
+    if (!particles || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        intro.remove();
+        return;
+    }
 
-    // Opening Intro Screen
-    const intro = document.createElement("div");
-    intro.className = "intro-screen";
-
-    // Opening Iskra Text
-    const introText = document.createElement("h1");
-    introText.className = "intro-title";
-    introText.textContent = "ISKRA";
-
-    // Opening particles
-    const particles = document.createElement("div");
-    particles.className = "intro-particles";
-
-    // Generate 80 particles
+    // Generate particles
+    const fragment = document.createDocumentFragment();
     for (let i = 0; i < 80; i++) {
         const particle = document.createElement("span");
         particle.className = "particle";
-
-        particle.style.setProperty(
-            "--x",
-            `${(Math.random() - 0.5) * 100}vw`
-        );
-
-        particle.style.setProperty(
-            "--y",
-            `${(Math.random() - 0.5) * 100}vh`
-        );
-
-        particles.appendChild(particle);
+        particle.style.setProperty("--x", `${(Math.random() - 0.5) * 100}vw`);
+        particle.style.setProperty("--y", `${(Math.random() - 0.5) * 100}vh`);
+        fragment.appendChild(particle);
     }
+    particles.appendChild(fragment);
 
-    // Assemble the intro screen
-    intro.appendChild(introText);
-    intro.appendChild(particles);
-    document.body.prepend(intro);
-
-    // Begin the particle transition
+    // Release the particles
     setTimeout(() => {
         intro.classList.add("is-releasing");
-    }, 1200);
+    }, 2200);
 
     // Reveal the hero
     setTimeout(() => {
         intro.classList.add("is-hidden");
-    }, 2400);
+    }, 3000);
 
-    // Remove the intro after the animation
+    // Remove the intro completely
     setTimeout(() => {
         intro.remove();
-    }, 3500);
-
+    }, 4100);
 });
