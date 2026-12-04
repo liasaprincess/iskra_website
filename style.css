@@ -5,8 +5,11 @@
   --color-black: #0a0a0a;
   --color-white: #f5f5f2;
   --color-grey: #888884;
-  --font-display: "Manrope", sans-serif;
-  --font-body: "Cormorant Garamond", serif;
+  --font-display: "Red Hat Display", sans-serif;
+  --font-body: "Red Hat Text", sans-serif;
+  --font-script: "Primor Stylish Script", cursive;
+  --tracking-display: 0.06em;
+  --tracking-heading: 0.08em;
 }
 
 * {
@@ -23,7 +26,7 @@ body {
   background: var(--color-black);
   color: var(--color-white);
   font-family: var(--font-body);
-  font-weight: none;
+  font-weight: 400;
   overflow-x: hidden;
 }
 
@@ -42,6 +45,20 @@ img {
 }
 
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-heading);
+}
+
+.script-accent {
+    font-family: var(--font-script);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
 .site-header {
     position: absolute;
     top: 0;
@@ -55,6 +72,7 @@ img {
 }
 
 .brand {
+    font-family: var(--font-display);
     font-size: 19px;
     letter-spacing: 0.16cm;
     font-weight: 600;
@@ -129,7 +147,7 @@ img {
     font-family: var(--font-display);
     font-size: clamp(7rem, 22vw, 24rem);
     font-weight: 500;
-    letter-spacing: -0.09em;
+    letter-spacing: 0.02em;
     color: rgba(245, 245, 242, 0.9);
     white-space: nowrap;
 }
@@ -166,14 +184,13 @@ img {
     position: relative;
     z-index: 1;
     width: 100%;
-    text-transform: uppercase;
 }
 
 .hero h1 {
     font-family: var(--font-display);
     font-size: clamp(2rem, 7vw, 3.5rem);
     line-height: 1.15;
-    letter-spacing: -0.09em;
+    letter-spacing: var(--tracking-display);
     text-transform: uppercase;
     margin-bottom: 20px;
 }
@@ -216,7 +233,9 @@ img {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    opacity: 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transition: opacity 1s ease;
 }
 
@@ -264,6 +283,12 @@ img {
     animation: particle-flight 1.2s ease-out forwards;
 }
 
+.intro-screen.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
 .intro-screen.is-hidden {
     opacity: 0;
     pointer-events: none;
@@ -282,4 +307,9 @@ img {
         ) scale(0);
         opacity: 0;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-screen { display: none; }
+    html { scroll-behavior: auto; }
 }
