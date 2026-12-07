@@ -72,7 +72,22 @@
 
     </section>
         <section id="about" class="about">
+ <main class="cards" aria-label="Mission capabilities"></main>
 
+  <template id="card-template">
+    <article class="card">
+      <h2>
+        <button type="button" aria-expanded="false">
+          <span class="number" aria-hidden="true"></span>
+          <span class="label">
+            <i class="icon bi" aria-hidden="true"></i>
+            <span class="title"></span>
+          </span>
+        </button>
+      </h2>
+      <div class="details" hidden><p></p></div>
+    </article>
+  </template>
             
         </section>
                 
