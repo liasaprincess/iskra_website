@@ -93,9 +93,60 @@
                 
                
     </main>
+ <script type="module">
+    const container = document.querySelector(".cards");
+    const template = document.querySelector("#card-template");
 
+    function selectCard(id) {
+      for (const card of container.children) {
+        const open = card.dataset.id === id;
+        card.classList.toggle("is-open", open);
+        card.querySelector("button").setAttribute("aria-expanded", String(open));
+        card.querySelector(".details").hidden = !open;
+      }
+    }
+
+    try {
+      const response = await fetch("./cards.json");
+      if (!response.ok) throw new Error("Could not load cards.json");
+      const { activeCard, cards } = await response.json();
+
+      cards.forEach((item, index) => {
+        const card = template.content.firstElementChild.cloneNode(true);
+        const button = card.querySelector("button");
+        const details = card.querySelector(".details");
+        card.dataset.id = item.id;
+        card.querySelector(".number").textContent = String(index + 1).padStart(2, "0") + ".";
+        card.querySelector(".title").textContent = item.title;
+        card.querySelector(".icon").classList.add("bi-" + item.icon);
+        details.querySelector("p").textContent = item.description;
+        details.id = "details-" + item.id;
+        button.setAttribute("aria-controls", details.id);
+        button.addEventListener("click", () => selectCard(item.id));
+
+        if (item.image) {
+          const image = new Image();
+          image.className = "art";
+          image.alt = "";
+          image.addEventListener("error", () => image.remove(), { once: true });
+          image.src = item.image;
+          card.prepend(image);
+        }
+
+        container.append(card);
+      });
+
+      selectCard(cards.find(card => card.id === activeCard)?.id ?? cards[0]?.id);
+    } catch (error) {
+      const message = document.createElement("p");
+      message.textContent = "Could not load the cards. Open this page through a local HTTP server.";
+      container.replaceChildren(message);
+      console.error(error);
+    }
+        </script>
+    
     <script src="app.js">  
-     </script>
+     
 </body>
 
 
