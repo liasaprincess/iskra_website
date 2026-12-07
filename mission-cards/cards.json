@@ -1,0 +1,30 @@
+{
+  "activeCard": "command",
+  "cards": [
+    {
+      "id": "amplify",
+      "title": "Amplify Intelligence",
+      "icon": "lightning-charge-fill",
+      "description": "Give teams the insights they need to act with confidence."
+    },
+    {
+      "id": "command",
+      "title": "Command Global Operations",
+      "icon": "globe-americas",
+      "image": "operations.webp",
+      "description": "Coordinate your entire organization through orchestrated agents that ensure precision, compliance, and efficiency everywhere you operate."
+    },
+    {
+      "id": "eliminate",
+      "title": "Eliminate Silos",
+      "icon": "link-45deg",
+      "description": "Connect workflows and share context across teams."
+    },
+    {
+      "id": "scale",
+      "title": "Scale with Clarity",
+      "icon": "pie-chart-fill",
+      "description": "Keep a clear view of performance as your operations grow."
+    }
+  ]
+}
